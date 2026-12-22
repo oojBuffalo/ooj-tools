@@ -12,6 +12,10 @@ These are guidelines to lean on for a quality result, not a rigid spec to
 follow to the letter: keep only the sections a given repo earns, and drop the
 rest rather than emitting empty headings.
 
+**Work without questions.** Do not ask questions, present a plan for approval,
+or wait for confirmation unless the user asks you to. Make the sensible choice,
+write the file, and report the choices and gaps afterwards.
+
 ## Section backbone
 
 Every README gets the required (●) sections; add optional (○) ones only when
@@ -22,7 +26,7 @@ the repo has the substance for them.
 | 1 | Title + tagline (H1) | ● | project name, one line under it |
 | 2 | Badge row | ● | build / version / license / stack |
 | 3 | Intro paragraph | ● | what it is, who it's for; optional `> [!TIP]` + key links |
-| 4 | Nav row / TOC | ○ | savage-style `A · B · C` when long |
+| 4 | Nav row / TOC | — | only when the user explicitly asks for one, however long the README is |
 | 5 | Features / Why X | ○ | |
 | 6 | Install / Setup | ● | prerequisites + steps, from the real toolchain |
 | 7 | Usage / Quickstart | ● | a runnable example |
@@ -31,7 +35,7 @@ the repo has the substance for them.
 | 9 | FAQ | ○ | reader-help; move to the tail if it grows long |
 | 10 | Project Layout | ○ (auto) | pruned directory tree; merges into Architecture for app/service |
 | 11 | Contributing | ● | link `CONTRIBUTING.md`, dev setup, how to run tests |
-| 12 | License | ● | name + link to `LICENSE` |
+| 12 | License | ● | name + link to `LICENSE`; omit when there is no license file |
 | 13 | Acknowledgements / Contact | ○ | |
 
 ### Archetype inserts
@@ -47,8 +51,8 @@ exactly this).
 | App / service | Dockerfile + compose, web-framework deps, server entrypoint, not published | Architecture (+ diagram), Deployment |
 | Portfolio / demo | ADRs/design docs, a live-demo link, "assignment/screening" framing | Design Choices, Assumptions, What's Next, Limitations |
 
-When signals are weak or conflicting, state your best guess and ask rather than
-guessing silently.
+When signals are weak or conflicting, go with the best guess and say so in the
+final report.
 
 ## Badges
 
@@ -98,32 +102,29 @@ Read the repo before writing a word. Map each fact to the section it feeds:
   not duplicate their content.
 - **Git remote** → repo URL and owner for links and badges.
 
-**Never invent facts.** For an essential fact you cannot infer (the one-line
-description when no manifest carries one, the primary usage example, the
-license when there is no `LICENSE`), **pause and ask** — collect the gaps and
-put them to the user in one batch. For merely optional gaps, leave a visible
-`<!-- TODO: … -->` marker rather than interrogating or fabricating.
+**Never invent facts.** Derive what you can from the code, `--help` output, tests
+and existing docs. When a fact still cannot be found, leave its section or badge
+out and list the gap in the final report. With no `LICENSE`, omit the License
+section and badge; never pick a license. Do not leave `TODO` markers in the README.
 
 ## Output
 
 - **No README present** → generate `README.md`.
-- **README already exists** → do **not** blind-overwrite. Read it, preserve
-  what is worth keeping (hand-written prose, badges, links, custom sections),
-  **augment and restructure** onto the backbone, show the plan, and write in
-  place only after the user confirms. If the existing README contradicts what
-  inspection found, surface the conflict instead of steamrolling it.
+- **README already exists** → read it first, keep what is worth keeping
+  (hand-written prose, badges, links, custom sections), then restructure it onto
+  the backbone and write in place. Remove an existing nav row or TOC unless the
+  user asked for one. Where the old README contradicts what inspection found,
+  use the inspected fact and mention the conflict in the final report.
 
 ## Process
 
 1. **Inspect** the repo per the read-list above.
-2. **Detect** the primary archetype (and any secondary ones); confirm if unsure.
+2. **Detect** the primary archetype (and any secondary ones).
 3. **Draft** each backbone + insert section from real facts — real install
    commands, real badges, a real directory tree.
 4. **Add** badges and admonitions per the rules above.
-5. **Resolve gaps** — ask for essential un-inferable facts in one batch; mark
-   optional gaps with `<!-- TODO -->`.
-6. **Confirm** the result (and the plan, if overwriting an existing README).
-7. **Write** `README.md` in place.
+5. **Write** `README.md` in place.
+6. **Report** what changed, the judgment calls made, and any gaps left out.
 
 ## Template
 
@@ -145,8 +146,6 @@ where they apply.
 > [!TIP]
 > <the fastest way to try it, if there is one>
 
-[Setup](#setup) · [Usage](#usage) · [Contributing](#contributing) · [License](#license)
-
 ## Features
 - <capability> <!-- optional -->
 
@@ -163,7 +162,7 @@ where they apply.
 ## Configuration <!-- optional: from .env.example -->
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `<VAR>`  | `<val>` | <!-- TODO --> |
+| `<VAR>`  | `<val>` | <what it controls> |
 
 ## Documentation <!-- auto: when docs exist -->
 - [Full docs](<url>) · [API reference](<url>) · [Changelog](CHANGELOG.md)
@@ -198,8 +197,6 @@ authenticated API. Built for single-site self-hosting.
 
 > [!TIP]
 > Just kicking the tires? `docker compose up` boots the whole stack with seed data.
-
-[Setup](#setup) · [Architecture](#architecture) · [Usage](#usage) · [Contributing](#contributing) · [License](#license)
 
 ## Setup
 ```sh
