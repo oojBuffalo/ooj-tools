@@ -1,6 +1,6 @@
 {
   "name": "ooj-skills",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Every loose skill that doesn't warrant a plugin of its own, in one bundle: conventional-commits (a Conventional Commits message reference), asd-ste100 (ASD-STE100 Simplified Technical English), and readme (generate a standard GitHub-style README from the repo) — pure skills, no hooks or scripts.",
   "author": {
     "name": "Elijah Wilt",
